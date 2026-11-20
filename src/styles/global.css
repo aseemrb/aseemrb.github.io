@@ -270,29 +270,49 @@ html[data-theme="snow"] body::before {
   @apply text-accent;
 }
 
-/* Home-page portrait. The PNG is transparent around the head, but the
-   shirt runs off the bottom edge and, in the lower quarter, off both sides
-   (the right side from about 76% down, the left from about 86%). The
-   treatment targets those cuts: slightly rounded corners, a feather along
-   the bottom and a narrower one along each side (two gradient layers
-   intersected, so the side fade only touches the shirt), and a soft shadow
-   that follows the drawn silhouette rather than the image's rectangle. The
-   shadow sits on the wrapper because a mask clips anything outside the
-   image box, and it is tinted from the foreground so it reads as a shadow
-   on light themes and a faint glow on dark ones. The image stays
-   transparent: no backing card. */
+/* Home-page portrait. An inline SVG traced from the sketch into four
+   stacked tonal layers, each filled from the theme's tokens so the drawing
+   follows both the light/dark mode and the accent colour: paper (the whole
+   silhouette), shade (skin hatching), cloth (the shirt) and ink (line work,
+   hair, glasses). Light themes ink with the foreground on a background-tinted
+   paper. Dark themes keep the same tonal order instead of inverting it (a
+   negative face reads wrong), so the paper takes the light foreground and
+   the ink a dark accent tint that still separates from the page.
+
+   The drawing is transparent around the head, but the shirt runs off the
+   bottom edge and, in the lower quarter, off both sides. Rather than cut it
+   there, the SVG carries its own mask (#dp-edge): a box with broad rounded
+   lower corners, set in from the sides and slightly blurred, so the shirt
+   ends in a soft rounded edge short of the box. The wrapper adds a soft
+   shadow that follows
+   the drawn silhouette, tinted from the foreground so it reads as a shadow
+   on light themes and a faint glow on dark ones. No backing card. */
 .portrait-frame {
-  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--foreground) 12%, transparent))
+  --dp-paper: color-mix(in srgb, var(--background) 94%, var(--accent));
+  --dp-shade: color-mix(in srgb, var(--background) 78%, var(--accent));
+  --dp-cloth: color-mix(in srgb, var(--accent) 62%, var(--foreground));
+  --dp-ink: var(--foreground);
+  /* saturate() dulls every layer a little so the portrait sits slightly
+     quieter than the theme's own accent. */
+  filter: saturate(0.72)
+    drop-shadow(0 1px 2px color-mix(in srgb, var(--foreground) 12%, transparent))
     drop-shadow(0 2px 6px color-mix(in srgb, var(--foreground) 4%, transparent));
 }
-.portrait-frame > img {
-  width: 100%;
-  border-radius: 0.75rem;
-  mask:
-    linear-gradient(to bottom, #000 96%, transparent 100%),
-    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-  mask-composite: intersect;
+html:is([data-theme$="-dark"], [data-theme="dark"], [data-theme="obsidian"], [data-theme="cyber"], [data-theme="rays"]) .portrait-frame {
+  --dp-paper: color-mix(in srgb, var(--foreground) 82%, var(--accent));
+  --dp-shade: color-mix(in srgb, var(--foreground) 55%, var(--accent));
+  --dp-cloth: color-mix(in srgb, var(--accent) 50%, var(--background));
+  --dp-ink: color-mix(in srgb, var(--background) 82%, var(--accent));
 }
+.portrait-frame > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dp-paper { fill: var(--dp-paper); }
+.dp-shade { fill: var(--dp-shade); }
+.dp-cloth { fill: var(--dp-cloth); }
+.dp-ink { fill: var(--dp-ink); }
 
 /* Theme-swapped diagrams: show light variant on default theme, dark variant on dark themes. */
 .chrome-svg-dark { display: none; }
