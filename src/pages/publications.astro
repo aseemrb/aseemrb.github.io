@@ -56,18 +56,17 @@ const chip =
                 {pub.authors.map((author, index) => {
                   const isMe = author.includes(ME);
                   const url = coauthorUrl(author);
-                  return (
-                    <>
-                      {isMe ? (
-                        <span class="font-semibold">{author}</span>
-                      ) : url ? (
-                        <LinkButton href={url}>{author}</LinkButton>
-                      ) : (
-                        <span>{author}</span>
-                      )}
-                      {index < pub.authors.length - 1 ? ", " : ""}
-                    </>
+                  const name = isMe ? (
+                    <span class="font-semibold">{author}</span>
+                  ) : url ? (
+                    <LinkButton href={url}>{author}</LinkButton>
+                  ) : (
+                    <span>{author}</span>
                   );
+                  // Name and separator on one line: a line break between
+                  // them would render as a space before the comma.
+                  const sep = index < pub.authors.length - 1 ? ", " : "";
+                  return <>{name}{sep}</>;
                 })}
               </p>
             )}
