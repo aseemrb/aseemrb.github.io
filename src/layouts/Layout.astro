@@ -72,7 +72,7 @@ const structuredData = structuredDataProp ?? defaultStructuredData;
 >
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Icons, generated from the portrait by scripts/icons/generateIcons.mjs
          (pnpm icons). favicon.png is the ringed circle for the browser tab; the
          apple-touch icon and the manifest's 192/512 icons are full-bleed
@@ -138,7 +138,9 @@ const structuredData = structuredDataProp ?? defaultStructuredData;
       href={new URL("rss.xml", Astro.site)}
     />
 
-    <meta name="theme-color" content="" />
+    <!-- The default theme's (zinc-light) background. toggle-theme.js replaces
+         it with the active theme's background once the page loads. -->
+    <meta name="theme-color" content="#fdfdfd" />
 
     {
       // If PUBLIC_GOOGLE_SITE_VERIFICATION is set in the environment variable,
