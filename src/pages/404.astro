@@ -12,19 +12,17 @@ import notFoundImage from "@/assets/images/404.webp";
 
   <main
     id="main-content"
-    class="mx-auto flex max-w-app flex-1 items-center justify-center"
+    class="mx-auto flex w-full max-w-app flex-1 items-center justify-center px-4"
   >
-    <div class="mb-14 flex flex-col items-center justify-center">
-      <div
-        class="mb-4 bg-contain bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url(${notFoundImage.src})`,
-          width: `${notFoundImage.width}px`,
-          height: `${notFoundImage.height}px`,
-          maxWidth: "100%",
-        }}
-      >
-      </div>
+    <div class="mb-14 flex w-full flex-col items-center justify-center">
+      <img
+        src={notFoundImage.src}
+        width={notFoundImage.width}
+        height={notFoundImage.height}
+        alt="A cat lying on a laptop keyboard"
+        class="mb-4 h-auto w-full"
+        style={{ maxWidth: `${notFoundImage.width}px` }}
+      />
       <p class="mt-4 text-2xl sm:text-3xl">Cat got your keyboard?</p>
       <LinkButton
         href="/"
