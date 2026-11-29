@@ -1,6 +1,5 @@
 ---
 import { SOCIALS } from "@/constants";
-import LinkButton from "./LinkButton.astro";
 
 export interface Props {
   centered?: boolean;
@@ -9,17 +8,38 @@ export interface Props {
 const { centered = false } = Astro.props;
 ---
 
-<div class:list={["flex-wrap justify-center gap-1", { flex: centered }]}>
+{/* Below sm the row sits beside the portrait in the profile card, so the
+    icons pack tighter there to keep all of them on one line. */}
+<div class:list={["flex-wrap justify-center sm:gap-1", { flex: centered }]}>
   {
     SOCIALS.map(social => (
-      <LinkButton
+      <a
         href={social.href}
-        class="p-2 hover:scale-110 transition-transform duration-200 sm:p-1"
+        class="group inline-block p-1.5 transition-transform duration-200 hover:scale-110 hover:text-accent sm:p-1"
         title={social.linkTitle}
+        data-mail={social.mail}
       >
         <social.icon class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" />
         <span class="sr-only">{social.linkTitle}</span>
-      </LinkButton>
+      </a>
     ))
   }
 </div>
+
+<script>
+  // The address ships encoded (see `mail` in constants.ts) and becomes a
+  // mailto: link on the first hover, focus, tap or click, so it appears in
+  // neither the HTML nor the DOM of a page that is only loaded. The click
+  // listener runs before the browser follows the link, so it uses the new href.
+  document.querySelectorAll<HTMLAnchorElement>("a[data-mail]").forEach(a => {
+    const reveal = () => {
+      const encoded = a.dataset.mail;
+      if (!encoded) return;
+      a.href = "mailto:" + [...atob(encoded)].reverse().join("");
+      delete a.dataset.mail;
+    };
+    for (const type of ["pointerenter", "focus", "touchstart", "click"]) {
+      a.addEventListener(type, reveal, { once: true, passive: true });
+    }
+  });
+</script>

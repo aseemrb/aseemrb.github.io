@@ -2,6 +2,7 @@ import type { Props } from "astro";
 import IconGitHub from "@/assets/icons/IconGitHub.svg";
 import IconBrandX from "@/assets/icons/IconBrandX.svg";
 import IconLinkedin from "@/assets/icons/IconLinkedin.svg";
+import IconMail from "@/assets/icons/IconMail.svg";
 import IconScholar from "@/assets/icons/IconScholar.svg";
 import IconTelegram from "@/assets/icons/IconTelegram.svg";
 import { SITE } from "@/config";
@@ -11,6 +12,11 @@ interface Social {
   href: string;
   linkTitle: string;
   icon: (_props: Props) => Element;
+  // An email address kept out of the page source: base64 of the address
+  // reversed. Socials.astro decodes it into a mailto: link only when a reader
+  // hovers, focuses, taps or clicks the icon. To change it, run
+  //   python3 -c "import base64;print(base64.b64encode('ADDRESS'[::-1].encode()).decode())"
+  mail?: string;
 }
 
 export const SOCIALS: Social[] = [
@@ -43,6 +49,13 @@ export const SOCIALS: Social[] = [
     href: "https://t.me/aseemrb",
     linkTitle: `${SITE.title} on Telegram`,
     icon: IconTelegram,
+  },
+  {
+    name: "Email",
+    href: "#",
+    linkTitle: `Email ${SITE.title}`,
+    icon: IconMail,
+    mail: "ZW0uYnJtZWVzYUBvbGxlaA==",
   },
 ] as const;
 
