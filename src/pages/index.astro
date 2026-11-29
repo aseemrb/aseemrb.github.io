@@ -14,12 +14,13 @@ import { getPath } from "@/utils/getPath";
 import { SITE } from "@/config";
 import { SOCIALS } from "@/constants";
 import { NEWS } from "@/news";
-import dpSvg from "@/assets/images/dp.svg?raw";
+import { getImage } from "astro:assets";
+import dp from "@/assets/images/dp.png";
 
-// The portrait is drawn twice (mobile card and desktop row), so its paths are
-// emitted once as a symbol and referenced from both places.
-const dpViewBox = dpSvg.match(/viewBox="([^"]+)"/)?.[1] ?? "0 0 420 420";
-const dpPaths = dpSvg.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+// One small grayscale WebP serves every theme: CSS recolours it (see
+// .portrait in global.css). 352px covers the 176px slot at 2x. Both copies
+// of the portrait (mobile card, desktop row) share the URL, so it loads once.
+const dpImg = await getImage({ src: dp, width: 352, format: "webp", quality: 80 });
 
 const posts = await getCollection("blog");
 
@@ -35,18 +36,13 @@ const postDate = (pubDatetime: string | Date, tz: string | undefined) =>
 <Layout>
   <Header />
   <main id="main-content" data-layout="index">
-    <section id="hero" class="pt-8 pb-6">
-      <svg class="absolute" width="0" height="0" aria-hidden="true">
-        <symbol id="dp-art" viewBox={dpViewBox} set:html={dpPaths} />
-      </svg>
+    <section id="hero" class="pt-8 pb-6" style={`--dp-src: url(${dpImg.src})`}>
       {/* Below sm: a profile card, portrait at the left with the name and socials
           stacked beside it. The navbar drops the title at this width, so the
           heading lives here. Desktop keeps the portrait in the row below. */}
       <div class="mt-2 flex items-center justify-center gap-4 sm:hidden">
         <div class="portrait-frame min-w-24 max-w-40 flex-1">
-          <svg viewBox={dpViewBox} role="img" aria-label="Sketch portrait of Aseem Baranwal">
-            <use href="#dp-art" />
-          </svg>
+          <div class="portrait" role="img" aria-label="Sketch portrait of Aseem Baranwal"></div>
         </div>
         <div class="min-w-0">
           <h1 class="text-xl font-semibold tracking-wide">{SITE.title}</h1>
@@ -82,9 +78,7 @@ const postDate = (pubDatetime: string | Date, tz: string | undefined) =>
         </div>
 
         <div class="portrait-frame mt-2 hidden w-44 shrink-0 sm:block">
-          <svg viewBox={dpViewBox} role="img" aria-label="Sketch portrait of Aseem Baranwal">
-            <use href="#dp-art" />
-          </svg>
+          <div class="portrait" role="img" aria-label="Sketch portrait of Aseem Baranwal"></div>
         </div>
       </div>
     </section>
