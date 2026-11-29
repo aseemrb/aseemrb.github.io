@@ -39,15 +39,17 @@ const postDate = (pubDatetime: string | Date, tz: string | undefined) =>
     <section id="hero" class="pt-8 pb-6" style={`--dp-src: url(${dpImg.src})`}>
       {/* Below sm: a profile card, portrait at the left with the name and socials
           stacked beside it. The navbar drops the title at this width, so the
-          heading lives here. Desktop keeps the portrait in the row below. */}
-      <div class="mt-2 flex items-center justify-center gap-4 sm:hidden">
-        <div class="portrait-frame min-w-24 max-w-40 flex-1">
+          name shows here. From sm up the navbar shows the name, so only the
+          h1 stays in this card, visually hidden, as the page's single heading.
+          Desktop keeps the portrait in the row below. */}
+      <div class="mt-2 flex items-center justify-center gap-4 sm:mt-0 sm:block">
+        <div class="portrait-frame min-w-24 max-w-40 flex-1 sm:hidden">
           <div class="portrait" role="img" aria-label="Sketch portrait of Aseem Baranwal"></div>
         </div>
-        <div class="min-w-0">
-          <h1 class="text-xl font-semibold tracking-wide">{SITE.title}</h1>
+        <div class="min-w-0 pe-2 sm:pe-0">
+          <h1 class="text-xl font-semibold tracking-wide text-balance break-words sm:sr-only">{SITE.title}</h1>
           {SOCIALS.length > 0 && (
-            <div class="mt-2">
+            <div class="mt-2 sm:hidden">
               <Socials centered />
             </div>
           )}
