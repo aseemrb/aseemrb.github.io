@@ -22,6 +22,35 @@ import dp from "@/assets/images/dp.png";
 // of the portrait (mobile card, desktop row) share the URL, so it loads once.
 const dpImg = await getImage({ src: dp, width: 352, format: "webp", quality: 80 });
 
+// Structured data for search engines: this page is a profile of one person.
+// sameAs links the profiles that belong to the same person, which Google uses
+// to connect them.
+const profileNames = ["Scholar", "GitHub", "LinkedIn", "X"];
+const personData = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: SITE.author,
+    alternateName: "Aseem Baranwal",
+    url: SITE.website,
+    image: new URL(dpImg.src, SITE.website).href,
+    jobTitle: "Machine Learning Scientist",
+    worksFor: {
+      "@type": "Organization",
+      name: "XTX Markets",
+      url: "https://xtxmarkets.com/",
+    },
+    alumniOf: [
+      { "@type": "CollegeOrUniversity", name: "University of Waterloo" },
+      { "@type": "CollegeOrUniversity", name: "Indian Institute of Technology Jodhpur" },
+    ],
+    sameAs: SOCIALS.filter(({ name }) => profileNames.includes(name)).map(
+      ({ href }) => href
+    ),
+  },
+};
+
 const posts = await getCollection("blog");
 
 const sortedPosts = getSortedPosts(posts);
@@ -33,7 +62,7 @@ const postDate = (pubDatetime: string | Date, tz: string | undefined) =>
   dayjs(pubDatetime).tz(tz || SITE.timezone);
 ---
 
-<Layout>
+<Layout structuredData={personData}>
   <Header />
   <main id="main-content" data-layout="index">
     <section id="hero" class="pt-8 pb-6" style={`--dp-src: url(${dpImg.src})`}>

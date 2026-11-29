@@ -22,7 +22,7 @@ interface Social {
 export const SOCIALS: Social[] = [
   {
     name: "Scholar",
-    href: "https://scholar.google.com/citations?user=DPt626YAAAAJ&hl",
+    href: "https://scholar.google.com/citations?user=DPt626YAAAAJ",
     linkTitle: `${SITE.title} on Scholar`,
     icon: IconScholar,
   },
