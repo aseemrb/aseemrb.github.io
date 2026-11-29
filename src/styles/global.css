@@ -294,7 +294,10 @@ html[data-theme="snow"] body::before {
 
    The image's own alpha is the mask, so the page shows through around the
    head. The shirt runs off the bottom edge and, in the lower quarter, off
-   both sides, so two gradient layers intersected with it feather those cuts.
+   both sides. Rather than cut it there, a second mask layer (an inline SVG,
+   intersected with the first) keeps a box with broad rounded lower corners,
+   set in from the sides and slightly blurred, so the shirt ends in a soft
+   rounded edge short of the box.
    The wrapper adds a soft shadow that follows the drawn silhouette, tinted
    from the foreground so it reads as a shadow on light themes and a faint
    glow on dark ones. No backing card. */
@@ -319,8 +322,7 @@ html:is([data-theme$="-dark"], [data-theme="dark"], [data-theme="obsidian"], [da
   background-blend-mode: var(--dp-blend, lighten), multiply;
   mask:
     var(--dp-src) center / 100% 100% no-repeat,
-    linear-gradient(to bottom, #000 96%, transparent 100%),
-    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 420'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-60' y='-60' width='540' height='540'%3E%3CfeGaussianBlur stdDeviation='4.5'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M-40-40h500v310h-53v88a45 45 0 0 1-45 45H58a45 45 0 0 1-45-45v-88h-53Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   mask-composite: intersect;
 }
 
