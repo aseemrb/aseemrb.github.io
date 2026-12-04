@@ -7,7 +7,7 @@ import Datetime from "@/components/Datetime.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import IconArrowLeft from "@/assets/icons/IconArrowLeft.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
-import { getPath } from "@/utils/getPath";
+import { getPostUrl } from "@/utils/getPath";
 import getSortedPosts from "@/utils/getSortedPosts";
 import { SITE } from "@/config";
 
@@ -79,7 +79,7 @@ const backUrl = SITE.showBackButton ? Astro.url.pathname : "/";
             data-tags={data.tags.map(t => t.toLowerCase()).join("|")}
             style="padding-inline-start: 0"
           >
-            <h4><LinkButton href={getPath(id, filePath)}>{data.title}</LinkButton></h4>
+            <h4><LinkButton href={getPostUrl(id, filePath)}>{data.title}</LinkButton></h4>
             <Datetime pubDatetime={data.pubDatetime} timezone={data.timezone} />
             <p>{data.description}</p>
           </li>

@@ -150,7 +150,7 @@ $$
 \mathbb{E}[\|X\|^2] \;=\; \|\theta\|^2 + d.
 $$
 
-The sample $X$ is *on average further from the origin than* $\theta$ *is*, by an amount that grows with $d$. This is exactly the [Gaussian shell phenomenon](/blog/high-dimensional-gaussians-on-a-sphere): noise in $d$ dimensions has typical magnitude $\sqrt{d}$, and adding it to $\theta$ pushes outward.
+The sample $X$ is *on average further from the origin than* $\theta$ *is*, by an amount that grows with $d$. This is exactly the [Gaussian shell phenomenon](/blog/high-dimensional-gaussians-on-a-sphere/): noise in $d$ dimensions has typical magnitude $\sqrt{d}$, and adding it to $\theta$ pushes outward.
 
 Shrinking $X$ toward the origin partially undoes this outward push. In high dimensions, the bias introduced by shrinkage is a much smaller error than the variance you save. The dimension threshold $d = 3$ becomes natural in this picture: in $d = 1, 2$, the noise radius $\sqrt{d}$ isn't much, and shrinkage doesn't pay off; in $d \ge 3$, it does, uniformly.
 
@@ -286,7 +286,7 @@ Suppose you want to estimate three independent things: the speed of light, the p
 
 The three estimation problems have nothing to do with each other. The three measurements are independent. And yet, *coupling* the three estimators by shrinking together reduces the joint risk. This is profoundly counterintuitive: the cost of independence in MSE terms is real.
 
-The reason this confounds intuition is that unbiasedness was the wrong objective. By the [bias-variance decomposition](/blog/bias-variance-pythagorean-decomposition), MSE = bias$^2$ + variance, and the sample mean trades zero bias for high variance. In $d \ge 3$, accepting a bit of bias (shrinkage) buys a much larger reduction in variance, every time.
+The reason this confounds intuition is that unbiasedness was the wrong objective. By the [bias-variance decomposition](/blog/bias-variance-pythagorean-decomposition/), MSE = bias$^2$ + variance, and the sample mean trades zero bias for high variance. In $d \ge 3$, accepting a bit of bias (shrinkage) buys a much larger reduction in variance, every time.
 
 ## What this led to
 

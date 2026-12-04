@@ -10,7 +10,7 @@ import Socials from "@/components/Socials.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import Hr from "@/components/Hr.astro";
 import getSortedPosts from "@/utils/getSortedPosts";
-import { getPath } from "@/utils/getPath";
+import { getPostUrl } from "@/utils/getPath";
 import { SITE } from "@/config";
 import { SOCIALS } from "@/constants";
 import { NEWS } from "@/news";
@@ -152,7 +152,7 @@ const postDate = (pubDatetime: string | Date, tz: string | undefined) =>
                     >
                       <LinkButton
                         class="underline-offset-4 hover:text-accent"
-                        href={getPath(id, filePath)}
+                        href={getPostUrl(id, filePath)}
                       >
                         {data.title}
                       </LinkButton>

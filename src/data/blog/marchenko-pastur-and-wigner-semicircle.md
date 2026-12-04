@@ -13,7 +13,7 @@ description:
   "The eigenvalue histogram of a large random matrix converges to a deterministic shape: Marchenko-Pastur for sample covariance matrices, the Wigner semicircle for symmetric i.i.d. entries."
 ---
 
-The [central limit theorem](/blog/why-sums-become-gaussian) says that the *sum* of many independent random variables, properly standardized, converges to a deterministic shape (the Gaussian). [Random matrix theory](https://en.wikipedia.org/wiki/Random_matrix) gives the analogous statement for *spectra*: the eigenvalues of a large random matrix, taken together as a histogram, converge to a deterministic density. Two of the cleanest results are the **Marchenko-Pastur law** for sample covariance matrices and the **Wigner semicircle law** for symmetric matrices with i.i.d. entries.
+The [central limit theorem](/blog/why-sums-become-gaussian/) says that the *sum* of many independent random variables, properly standardized, converges to a deterministic shape (the Gaussian). [Random matrix theory](https://en.wikipedia.org/wiki/Random_matrix) gives the analogous statement for *spectra*: the eigenvalues of a large random matrix, taken together as a histogram, converge to a deterministic density. Two of the cleanest results are the **Marchenko-Pastur law** for sample covariance matrices and the **Wigner semicircle law** for symmetric matrices with i.i.d. entries.
 
 The geometric content matters in machine learning: the bias of the sample covariance matrix, the failure of nearest-neighbor and [PCA](https://en.wikipedia.org/wiki/Principal_component_analysis) in high dimensions, and a chunk of modern shrinkage theory all live inside these two densities.
 

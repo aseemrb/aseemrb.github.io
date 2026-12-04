@@ -59,7 +59,7 @@ $$
 \frac{\mathrm{std}(\|X - Y\|)}{\mathbb{E}[\|X - Y\|]} \;=\; O\!\left(\frac{1}{\sqrt{d}}\right) \to 0.
 $$
 
-The story is the same for [Gaussian features](/blog/high-dimensional-gaussians-on-a-sphere) (Vershynin, Ch. 5) and for any product distribution with finite second moment. It is fundamentally a [concentration of measure](https://en.wikipedia.org/wiki/Concentration_of_measure) phenomenon.
+The story is the same for [Gaussian features](/blog/high-dimensional-gaussians-on-a-sphere/) (Vershynin, Ch. 5) and for any product distribution with finite second moment. It is fundamentally a [concentration of measure](https://en.wikipedia.org/wiki/Concentration_of_measure) phenomenon.
 
 ## What to do instead
 

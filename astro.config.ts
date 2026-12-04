@@ -21,13 +21,14 @@ import { devApiPlugin } from "./scripts/flights/devApiPlugin.mjs";
 export default defineConfig({
   // site: SITE.website,
   site: 'https://aseemrb.me',
+  trailingSlash: "always",
   integrations: [
     react(),
     sitemap({
       // /logbook stays out of the sitemap while its nav entry is hidden, so
       // the page is reachable by URL but not advertised.
       filter: page =>
-        (SITE.showArchives || !page.endsWith("/archives")) &&
+        (SITE.showArchives || !page.endsWith("/archives/")) &&
         !page.endsWith("/logbook/"),
     }),
   ],

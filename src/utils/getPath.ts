@@ -34,3 +34,12 @@ export function getPath(
 
   return [basePath, ...pathSegments, slug].join("/");
 }
+
+/**
+ * Get the public URL of a blog post, with the trailing slash that the
+ * directory-style build (and GitHub Pages) serves it at. Use this for links;
+ * `getPath` stays slashless for route params and asset paths.
+ */
+export function getPostUrl(id: string, filePath: string | undefined) {
+  return `${getPath(id, filePath)}/`;
+}

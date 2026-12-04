@@ -15,7 +15,7 @@ description:
 
 A classifier is a yes/no rule: feed it a point, it answers $+$ or $-$. A **hypothesis class** $\mathcal{H}$ is a whole family of such rules, for instance all thresholds on the line, all half-planes in the plane, or all axis-aligned boxes. One question governs how well anything learned from such a class will generalize to unseen data: how expressive is $\mathcal{H}$? A class rich enough to reproduce any pattern of labels on the training points has explained nothing about the data, it has only memorized; a class too poor cannot fit the signal at all. The Vapnik–Chervonenkis (VC) dimension is the single integer that measures this richness, and it measures it combinatorially, by counting the labelings a class can produce, with no reference to probability or to the geometry of a particular dataset.
 
-A single integer can carry that weight for the same reason the [ε-net argument](/blog/epsilon-nets-on-the-sphere) works: a union bound does not run over the (usually infinite) class $\mathcal{H}$, it runs over the finitely many distinct behaviors $\mathcal{H}$ exhibits on a fixed sample. The VC dimension is what controls that count.
+A single integer can carry that weight for the same reason the [ε-net argument](/blog/epsilon-nets-on-the-sphere/) works: a union bound does not run over the (usually infinite) class $\mathcal{H}$, it runs over the finitely many distinct behaviors $\mathcal{H}$ exhibits on a fixed sample. The VC dimension is what controls that count.
 
 ## Shattering
 
@@ -234,7 +234,7 @@ $$
 $$
 A finite VC dimension $d$ is exactly the condition for the right side to vanish as $n \to \infty$. A class is learnable in this uniform sense precisely when $d < \infty$, and the sample size needed for a target accuracy grows linearly in $d$. The full chain, from "can the class shatter this set?" to "how many samples until it generalizes?", is carried by that one integer.
 
-This is the same move as the [ε-net bound on the operator norm](/blog/epsilon-nets-on-the-sphere): replace an unmanageable supremum over an infinite set by a maximum over a finite, controlled number of cases. There the finite object was a net of directions on the sphere; here it is the growth function of labelings. Infinitude is rarely the real obstacle in high-dimensional probability, the effective count is the thing to bound, and the VC dimension is that count for a class of classifiers.
+This is the same move as the [ε-net bound on the operator norm](/blog/epsilon-nets-on-the-sphere/): replace an unmanageable supremum over an infinite set by a maximum over a finite, controlled number of cases. There the finite object was a net of directions on the sphere; here it is the growth function of labelings. Infinitude is rarely the real obstacle in high-dimensional probability, the effective count is the thing to bound, and the VC dimension is that count for a class of classifiers.
 
 ## References
 

@@ -260,9 +260,9 @@ A few things to read off the picture:
 
 ## What this buys you
 
-Most regularization techniques ([ridge regression](https://en.wikipedia.org/wiki/Ridge_regression), [weight decay](https://en.wikipedia.org/wiki/Tikhonov_regularization), [James–Stein shrinkage](/blog/steins-paradox), [early stopping](https://en.wikipedia.org/wiki/Early_stopping), [dropout](https://en.wikipedia.org/wiki/Dropout_(neural_networks))) introduce some bias in exchange for a reduction in variance. The right triangle gives a single picture for all of them: each method defines its own frontier in the $(|\text{bias}|, \sigma_{\text{res}})$ plane, and the engineering question is whether that frontier dips closer to the origin than the unbiased baseline.
+Most regularization techniques ([ridge regression](https://en.wikipedia.org/wiki/Ridge_regression), [weight decay](https://en.wikipedia.org/wiki/Tikhonov_regularization), [James–Stein shrinkage](/blog/steins-paradox/), [early stopping](https://en.wikipedia.org/wiki/Early_stopping), [dropout](https://en.wikipedia.org/wiki/Dropout_(neural_networks))) introduce some bias in exchange for a reduction in variance. The right triangle gives a single picture for all of them: each method defines its own frontier in the $(|\text{bias}|, \sigma_{\text{res}})$ plane, and the engineering question is whether that frontier dips closer to the origin than the unbiased baseline.
 
-In high dimensions the frontier really does dip in. The geometric content of [Stein's paradox](/blog/steins-paradox) is exactly this: in $d \ge 3$, the unbiased point $(0, \sigma\sqrt{d})$ is dominated everywhere by a shrinkage estimator, because the noise leg has length $\sigma\sqrt{d}$, and a small bias buys back a much larger reduction in that long vertical leg.
+In high dimensions the frontier really does dip in. The geometric content of [Stein's paradox](/blog/steins-paradox/) is exactly this: in $d \ge 3$, the unbiased point $(0, \sigma\sqrt{d})$ is dominated everywhere by a shrinkage estimator, because the noise leg has length $\sigma\sqrt{d}$, and a small bias buys back a much larger reduction in that long vertical leg.
 
 ## Multidimensional version
 

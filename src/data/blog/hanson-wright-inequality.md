@@ -70,7 +70,7 @@ $$
 \Pr\big[\,\big|\,\|X\|^2 - n\,\big| \ge t\,\big] \;\le\; 2\exp\!\left(-\tfrac{1}{8}\min(t^2/n,\; t)\right).
 $$
 
-Fluctuations of size $t \lesssim n$ are Gaussian; past $t \approx n$ the tail turns exponential. This is the concentration of $\|X\|^2$ behind the thin shell in [high-dimensional Gaussians](/blog/high-dimensional-gaussians-on-a-sphere): the squared length sits at $n$ with fluctuations of order $\sqrt{n}$, so the length sits at $\sqrt{n}$ with fluctuations of order $1$.
+Fluctuations of size $t \lesssim n$ are Gaussian; past $t \approx n$ the tail turns exponential. This is the concentration of $\|X\|^2$ behind the thin shell in [high-dimensional Gaussians](/blog/high-dimensional-gaussians-on-a-sphere/): the squared length sits at $n$ with fluctuations of order $\sqrt{n}$, so the length sits at $\sqrt{n}$ with fluctuations of order $1$.
 
 ## Two norms, two regimes
 
@@ -222,7 +222,7 @@ The inequality is a standard tool wherever a squared length or an energy has to 
 - **Length and distance concentration.** $\|X\|^2$ around $n$ is the case $A = I$. More generally $\|Mx\|^2 = x^\top(M^\top M)x$ concentrates around its mean for a fixed map $M$, which is how one shows random features or embeddings preserve magnitudes.
 - **Random projections.** Projecting a fixed vector with a random matrix preserves its length up to a factor $1 \pm \varepsilon$. The fluctuation of $\|\Pi x\|^2$ is a quadratic form, and Hanson–Wright supplies the failure probability that feeds the [Johnson–Lindenstrauss](https://en.wikipedia.org/wiki/Johnson%E2%80%93Lindenstrauss_lemma) lemma.
 - **Covariance estimation.** Controlling $x^\top(\hat\Sigma - \Sigma)x$, the error of a sample covariance in a fixed direction, is a quadratic form in the data.
-- **As a lemma.** It is the usual way to show $x^\top A x$ is close to its mean for one $x$, then combined with the [ε-net argument](/blog/epsilon-nets-on-the-sphere) to make the statement hold uniformly over the whole sphere of directions.
+- **As a lemma.** It is the usual way to show $x^\top A x$ is close to its mean for one $x$, then combined with the [ε-net argument](/blog/epsilon-nets-on-the-sphere/) to make the statement hold uniformly over the whole sphere of directions.
 
 ## References
 

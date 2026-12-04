@@ -17,7 +17,7 @@ Take $N$ balls numbered $1$ to $N$ and two urns, A and B. Every second, draw a n
 
 ## A walk on the corners of the cube
 
-The state of the system is the set of balls in A, a binary vector $x \in \{0,1\}^N$ with $x_i = 1$ when ball $i$ is in A. One step flips one uniformly chosen coordinate. So the urn process is the simple random walk on the corners of the $N$-dimensional cube, each corner joined to its $N$ neighbors at [Hamming distance](https://en.wikipedia.org/wiki/Hamming_distance) $1$, and the number of balls in A is the Hamming weight of the current corner, the level $\ell$ of [the post on the spiky cube](/blog/why-hypercubes-look-spiky).
+The state of the system is the set of balls in A, a binary vector $x \in \{0,1\}^N$ with $x_i = 1$ when ball $i$ is in A. One step flips one uniformly chosen coordinate. So the urn process is the simple random walk on the corners of the $N$-dimensional cube, each corner joined to its $N$ neighbors at [Hamming distance](https://en.wikipedia.org/wiki/Hamming_distance) $1$, and the number of balls in A is the Hamming weight of the current corner, the level $\ell$ of [the post on the spiky cube](/blog/why-hypercubes-look-spiky/).
 
 Every corner has the same number of neighbors, so the stationary distribution of the walk is uniform over the $2^N$ corners, and the stationary distribution of the count $X_t$ of balls in A is the number of corners at each level, normalized:
 

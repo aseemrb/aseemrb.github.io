@@ -95,7 +95,7 @@ $$
 
 is the [optical path difference](https://en.wikipedia.org/wiki/Optical_path_length#Optical_path_difference) between the two beams. In air, where the wavelength is $\lambda$, this is a distance $\tau$, as in the figure. Each wavelength of delay is one full cycle of the oscillation, so the back-surface wave is shifted in its cycle by the angle $\varphi = 2\pi\tau/\lambda$. This angle is called the **phase** difference.
 
-Two waves with different phases are added by writing each one as a complex number whose magnitude is the amplitude and whose angle is the phase, as in the [Euler's identity post](/blog/eulers-identity). A shift by the angle $\varphi$ multiplies the complex number by $e^{i\varphi}$. The light reflected by the film therefore has amplitude
+Two waves with different phases are added by writing each one as a complex number whose magnitude is the amplitude and whose angle is the phase, as in the [Euler's identity post](/blog/eulers-identity/). A shift by the angle $\varphi$ multiplies the complex number by $e^{i\varphi}$. The light reflected by the film therefore has amplitude
 
 $$
 r - r\,e^{i\varphi} \;=\; r\,\big(1 - e^{i\varphi}\big), \qquad \varphi = \frac{2\pi\tau}{\lambda}.
@@ -326,7 +326,7 @@ $$
 \hat c_y(\tau) \;\approx\; \cos(2\pi\bar\sigma\tau)\; e^{-2\pi^2 s^2 \tau^2},
 $$
 
-the oscillation that produces the orders, under a Gaussian envelope. For the tabulated D65 and $\bar y$, $s = 0.136\ \mu\text{m}^{-1}$, and the envelope falls to $1/e$ at $\tau = 1/(\sqrt{2}\,\pi s) = 1.65\ \mu$m, a thickness of $0.62\ \mu$m. The modulus of the exact transform of the tabulated curve stays within $0.032$ of this envelope up to $d = 1.2\ \mu$m. The transform of a narrower weight curve would decay more slowly. This is the width trade-off of the Fourier transform from the [Heisenberg post](/blog/heisenberg-uncertainty-as-fourier-duality). Computed from the formula, the chromaticity stays within $0.03$ of the white point for every $d \ge 1.25\ \mu$m and within $0.01$ for every $d \ge 1.61\ \mu$m.
+the oscillation that produces the orders, under a Gaussian envelope. For the tabulated D65 and $\bar y$, $s = 0.136\ \mu\text{m}^{-1}$, and the envelope falls to $1/e$ at $\tau = 1/(\sqrt{2}\,\pi s) = 1.65\ \mu$m, a thickness of $0.62\ \mu$m. The modulus of the exact transform of the tabulated curve stays within $0.032$ of this envelope up to $d = 1.2\ \mu$m. The transform of a narrower weight curve would decay more slowly. This is the width trade-off of the Fourier transform from the [Heisenberg post](/blog/heisenberg-uncertainty-as-fourier-duality/). Computed from the formula, the chromaticity stays within $0.03$ of the white point for every $d \ge 1.25\ \mu$m and within $0.01$ for every $d \ge 1.61\ \mu$m.
 
 ## Newton's table
 

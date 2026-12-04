@@ -13,13 +13,13 @@ description:
   "Sudakov minoration lower-bounds the expected maximum of many Gaussians: if no two are too alike, the maximum is at least of order ε√(log N). The engine behind many impossibility proofs."
 ---
 
-We have a good instinct for averages (or equivalently, sums) of random variables. Add up many (say $N$) independent random numbers, divide by $N$, and the result barely moves: that is the law of large numbers. The [central limit theorem](/blog/why-sums-become-gaussian) refines this, telling us the typical size of the small deviation that remains.
+We have a good instinct for averages (or equivalently, sums) of random variables. Add up many (say $N$) independent random numbers, divide by $N$, and the result barely moves: that is the law of large numbers. The [central limit theorem](/blog/why-sums-become-gaussian/) refines this, telling us the typical size of the small deviation that remains.
 
 In this post we look not at sums but at the maximum of many random variables. The maximum behaves very differently. The largest of a batch of random numbers keeps drifting upward as the batch grows, whereas the average stays put. Two questions:
 1. By how much does the maximum drift upward as we add more numbers?
 2. When is the maximum guaranteed to be **at least** some value?
 
-> Question 1 is, for maxima, what the [CLT](/blog/why-sums-become-gaussian) is for averages: a precise rate for how the quantity moves as $N$ grows.
+> Question 1 is, for maxima, what the [CLT](/blog/why-sums-become-gaussian/) is for averages: a precise rate for how the quantity moves as $N$ grows.
 
 The lower-bound direction (question 2) is the useful one and is also harder to answer. There is a mature toolkit for showing a maximum is not *too* big (upper bounds). Showing that a maximum is unavoidably big is needed for a variety of impossibility statements, for example:
 - this estimator cannot beat that rate,

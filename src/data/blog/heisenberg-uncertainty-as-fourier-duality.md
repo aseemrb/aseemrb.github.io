@@ -345,7 +345,7 @@ $$
 
 Separating variables and integrating, $\psi(x)$ is a Gaussian envelope multiplied by a complex exponential. The **minimum-uncertainty wave packet** is exactly the Gaussian wave packet shown in the widget. That is why the readout never strays from $\sigma_x \sigma_p = 0.5$ no matter where you put the sliders.
 
-The Gaussian's recurring role across probability theory and harmonic analysis is not a coincidence: its Fourier transform is again a Gaussian, and it is the limit law of the [central limit theorem](/blog/why-sums-become-gaussian).
+The Gaussian's recurring role across probability theory and harmonic analysis is not a coincidence: its Fourier transform is again a Gaussian, and it is the limit law of the [central limit theorem](/blog/why-sums-become-gaussian/).
 
 A square pulse, a Lorentzian profile $1/(1+x^2)$, a triangular bump: all obey $\sigma_x \sigma_p > \hbar/2$ strictly. The Gaussian sits exactly on the boundary.
 

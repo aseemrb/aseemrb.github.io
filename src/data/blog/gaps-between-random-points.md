@@ -35,7 +35,7 @@ $$
 \mathbb{P}(G_i > x) = (1 - x)^{n-1},
 $$
 
-the probability that the other $n - 1$ points all avoid an arc of length $x$, with mean $1/n$. This is the same symmetry that produces the [German tank estimator](/blog/german-tank-problem): there, $k$ observed serial numbers cut a range into $k+1$ exchangeable gaps, and the unobserved gap above the maximum is estimated by the average of the visible ones.
+the probability that the other $n - 1$ points all avoid an arc of length $x$, with mean $1/n$. This is the same symmetry that produces the [German tank estimator](/blog/german-tank-problem/): there, $k$ observed serial numbers cut a range into $k+1$ exchangeable gaps, and the unobserved gap above the maximum is estimated by the average of the visible ones.
 
 The gap that contains a fixed location on the circle, say the point diametrically opposite the origin, is not a typical gap: long gaps are more likely to contain any given location, in proportion to their length. Its mean is $\mathbb{E}[G^2]/\mathbb{E}[G] = 2/(n+1)$, about twice the average gap. This is the [inspection paradox](https://en.wikipedia.org/wiki/Renewal_theory#Inspection_paradox), and it is the reason that, when buses arrive at random times, the interval you land in is longer than the average interval between buses.
 
