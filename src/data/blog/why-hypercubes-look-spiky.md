@@ -11,7 +11,7 @@ description:
   "Counting the corners of an n-cube by Hamming weight gives a binomial distribution; plotted as a cross-section, it recovers the spiky cube of the textbooks."
 ---
 
-If you've flipped through a textbook on high-dimensional probability or geometry, you've seen the obligatory drawing of an $n$-dimensional cube. It is usually rendered as a strange spiky object: a sea urchin, a thorny diamond, a star with way too many points. Why does the high-dimensional cube get drawn like that?
+If you've flipped through a textbook on high-dimensional probability or geometry, you've seen the obligatory drawing of an $n$-dimensional cube. It is usually rendered as a strange spiky object: [a sea urchin](https://www.math.ucdavis.edu/~strohmer/courses/180BigData/180lecture1.pdf#page=6), [a thorny diamond](https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-1.pdf#page=187), [a star with way too many points](https://www.class-specific.com/csf/papers/hidim.pdf#page=5). Why does the high-dimensional cube get drawn like that?
 
 Some of it is [**concentration of measure**](https://en.wikipedia.org/wiki/Concentration_of_measure) (the phenomenon where, in high dimensions, almost all of a set's mass sits in a thin shell rather than being spread out), but there is a much simpler counting argument behind a particular family of these drawings. It is just the binomial coefficient in disguise.
 
@@ -149,8 +149,10 @@ A few observations follow immediately:
 
 ## References
 
-Versions of the spiky-cube drawing appear all over high-dimensional probability and data-science texts. One good place to look:
+Versions of the spiky-cube drawing appear all over high-dimensional probability and data-science texts. A few places to look:
 
+- Mario Köppen, *The curse of dimensionality*. 5th Online World Conference on Soft Computing in Industrial Applications (WSC5), 2000. Figure 4, the **spiking hypercube**, which Köppen takes from Robert Hecht-Nielsen's *Neurocomputing*: a small ball with $2^n$ spikes of length $\sqrt{n}/2$.
+- Thomas Strohmer, *Surprises in high dimensions*. Lecture notes for MAT 180, University of California, Davis, 2017. Figure 6 draws a 16-dimensional hypercube both as an ordinary cube and as a ball covered in spikes.
 - Roman Vershynin, *High-Dimensional Probability: An Introduction with Applications in Data Science*. Cambridge University Press, 2018. The first few chapters set up exactly this geometric picture before deploying it for concentration inequalities.
 
 The drawings vary author to author, but the underlying combinatorics is always the same: corners count as a binomial, and a binomial peaks sharply.
